@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 7 8 12;
+    --foreground: 241 245 249;
+    --card: 13 15 24;
+    --card-foreground: 248 250 252;
+    --primary: 236 78 2;
+    --primary-foreground: 255 255 255;
+    --border: 255 255 255 / 0.08;
+    --muted: 20 24 36;
+    --muted-foreground: 148 163 184;
+  }
+
+  body {
+    background-color: #07080c;
+    color: #f1f5f9;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #07080c;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e2438;
+    border-radius: 4px;
+    border: 1px solid rgba(236, 78, 2, 0.15);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #EC4E02;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: rgba(13, 15, 24, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .glass-card-hover {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .glass-card-hover:hover {
+    background: rgba(18, 21, 35, 0.85);
+    border-color: rgba(236, 78, 2, 0.35);
+    box-shadow: 0 12px 30px -10px rgba(236, 78, 2, 0.15);
+    transform: translateY(-3px);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 25px rgba(236, 78, 2, 0.5);
+  }
+
+  .bg-grid-pattern {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  }
+
+  .bg-radial-gradient {
+    background: radial-gradient(circle at 50% 20%, rgba(236, 78, 2, 0.12) 0%, transparent 60%);
+  }
+
+  .dither-mesh-bg {
+    background: radial-gradient(circle at 70% 30%, rgba(236, 78, 2, 0.18) 0%, transparent 50%),
+                radial-gradient(circle at 30% 70%, rgba(0, 240, 255, 0.08) 0%, transparent 50%);
+  }
+}
+
+/* Keyframe animations */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 4s ease-in-out infinite;
+}
